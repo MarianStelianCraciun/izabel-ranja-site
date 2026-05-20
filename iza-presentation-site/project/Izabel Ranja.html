@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Izabel Ranja — Fashion Beneath the Surface</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pearl:#FFF8F3;
+  --shell:#F7CAD8;
+  --foam:#F4AFC4;
+  --quartz:#E68AAD;
+  --coral:#FF6F91;
+  --fuchsia:#D9367F;
+  --raspberry:#8E1D52;
+  --water:#8ED6E8;
+  --lagoon:#5BBBC9;
+  --plum:#241421;
+  --soft-black:#151014;
+  --champagne:#DCC7A1;
+
+  --line:rgba(36,20,33,.14);
+  --line-strong:rgba(36,20,33,.32);
+  --serif:'Cormorant Garamond', 'Didot', 'Bodoni 72', Georgia, serif;
+  --sans:'Manrope', 'Neue Haas Grotesk', Helvetica, Arial, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --container:min(1320px, 92vw);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--pearl);color:var(--plum);
+  font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- type ---------- */
+.h-display{
+  font-family:var(--serif);font-weight:300;line-height:.92;letter-spacing:-.02em;
+  font-size:clamp(56px, 10vw, 184px);
+}
+.h-1{
+  font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.012em;
+  font-size:clamp(40px, 5.6vw, 92px);
+}
+.h-2{
+  font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em;
+  font-size:clamp(28px, 3vw, 48px);
+}
+.eyebrow{
+  font-family:var(--mono);font-weight:400;font-size:11px;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--plum);
+}
+.eyebrow .dot{
+  display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--fuchsia);vertical-align:middle;margin-right:10px;transform:translateY(-1px);
+}
+.lede{
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(20px, 1.8vw, 30px);line-height:1.42;color:var(--plum);
+  max-width:38ch;text-wrap:pretty;
+}
+p{text-wrap:pretty;color:#34202c}
+
+.container{width:var(--container);margin-inline:auto}
+section{position:relative}
+.section-pad{padding:clamp(80px,11vw,180px) 0}
+
+.section-head{
+  display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;
+  margin-bottom:clamp(48px,6vw,96px);padding-bottom:24px;border-bottom:1px solid var(--line);
+}
+.section-head .meta{
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--quartz);text-align:right;line-height:1.6;
+}
+em.accent{font-style:italic;font-weight:300;color:var(--fuchsia)}
+em.cyan{font-style:italic;font-weight:300;color:var(--lagoon)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:18px 28px;border-radius:999px;
+  font-family:var(--sans);font-weight:400;font-size:13px;
+  letter-spacing:.16em;text-transform:uppercase;
+  transition:all .4s var(--ease);border:1px solid currentColor;
+}
+.btn .arrow{
+  width:18px;height:1px;background:currentColor;position:relative;transition:width .4s var(--ease);
+}
+.btn .arrow::after{
+  content:"";position:absolute;right:0;top:50%;width:7px;height:7px;
+  border-top:1px solid currentColor;border-right:1px solid currentColor;
+  transform:translateY(-50%) rotate(45deg);
+}
+.btn:hover .arrow{width:28px}
+.btn-dark{background:var(--plum);color:var(--pearl);border-color:var(--plum)}
+.btn-dark:hover{background:var(--soft-black);border-color:var(--soft-black)}
+.btn-ghost{color:var(--plum)}
+.btn-ghost:hover{background:var(--plum);color:var(--pearl)}
+.btn-rose{background:var(--fuchsia);color:var(--pearl);border-color:var(--fuchsia)}
+.btn-rose:hover{background:var(--raspberry);border-color:var(--raspberry)}
+
+/* ---------- placeholders ---------- */
+.ph{
+  position:relative;overflow:hidden;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, var(--shell) 0%, var(--foam) 50%, var(--quartz) 100%);
+  color:var(--plum);isolation:isolate;
+}
+.ph.deep{
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, var(--quartz) 0%, var(--fuchsia) 55%, var(--raspberry) 100%);
+  color:var(--pearl);
+}
+.ph.water{
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, var(--shell) 0%, var(--water) 60%, var(--lagoon) 100%);
+  color:var(--plum);
+}
+.ph.marine{
+  background:
+    radial-gradient(80% 60% at 20% 10%, rgba(247,202,216,.4), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, var(--plum) 0%, #3a1a30 55%, #1a0f1a 100%);
+  color:var(--shell);
+}
+.ph.warm{
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, var(--pearl) 0%, var(--shell) 55%, var(--foam) 100%);
+}
+.ph::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(40% 60% at 25% 30%, rgba(255,255,255,.28), transparent 60%),
+    radial-gradient(50% 70% at 78% 72%, rgba(255,255,255,.16), transparent 60%);
+  mix-blend-mode:screen;pointer-events:none;z-index:1;
+}
+.ph .ph-label{
+  position:absolute;left:18px;bottom:16px;z-index:2;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:inherit;opacity:.85;
+}
+.ph .ph-corner{
+  position:absolute;right:18px;top:16px;z-index:2;
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:inherit;opacity:.75;
+}
+.ph .ph-frame{
+  position:absolute;inset:14px;border:1px solid currentColor;opacity:.25;z-index:2;pointer-events:none;
+}
+
+/* ---------- ripple SVG decoration ---------- */
+.ripple-divider{
+  width:100%;height:40px;display:block;color:var(--line-strong);opacity:.6;
+}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .5s var(--ease), backdrop-filter .5s var(--ease), border-color .5s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav .nav-inner{
+  width:var(--container);margin-inline:auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0;
+}
+.nav.scrolled{
+  background:rgba(255,248,243,.78);
+  backdrop-filter:saturate(140%) blur(18px);
+  -webkit-backdrop-filter:saturate(140%) blur(18px);
+  border-bottom-color:var(--line);
+}
+.logo{
+  display:flex;align-items:baseline;gap:10px;
+  font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.005em;
+  color:var(--plum);
+}
+.logo .logo-mark{font-style:italic;font-weight:400;color:var(--fuchsia)}
+.logo .logo-sub{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--quartz);
+}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{
+  font-family:var(--sans);font-weight:400;font-size:13px;letter-spacing:.04em;
+  color:var(--plum);position:relative;padding:6px 0;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--fuchsia);
+  transition:right .4s var(--ease);
+}
+.nav-links a:hover::after{right:0}
+.nav-cta{
+  padding:12px 20px;border-radius:999px;border:1px solid var(--plum);
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--plum);
+  transition:all .35s var(--ease);
+}
+.nav-cta:hover{background:var(--plum);color:var(--pearl)}
+.menu-toggle{display:none}
+.menu-toggle span{width:22px;height:1px;background:var(--plum);display:block}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:100vh;padding:140px 0 80px;
+  background:
+    radial-gradient(50% 40% at 75% 35%, rgba(247,202,216,.7), transparent 70%),
+    radial-gradient(45% 50% at 15% 75%, rgba(142,214,232,.5), transparent 70%),
+    radial-gradient(50% 40% at 90% 90%, rgba(217,54,127,.18), transparent 65%),
+    var(--pearl);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:-15% -10% auto auto;width:60vw;height:60vw;
+  background:radial-gradient(closest-side, rgba(217,54,127,.12), transparent 70%);
+  filter:blur(50px);z-index:0;pointer-events:none;
+  animation:float 22s ease-in-out infinite;
+}
+.hero::after{
+  content:"";position:absolute;left:-20%;bottom:-30%;width:60vw;height:60vw;
+  background:radial-gradient(closest-side, rgba(91,187,201,.22), transparent 70%);
+  filter:blur(60px);z-index:0;pointer-events:none;
+  animation:float 26s ease-in-out -8s infinite;
+}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-3%,2%) scale(1.04)}
+}
+/* hero ripple lines */
+.hero-ripples{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
+}
+.hero-inner{
+  position:relative;z-index:3;
+  display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(40px,5vw,80px);align-items:end;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--fuchsia);margin-bottom:24px;
+}
+.hero-tag::before{
+  content:"";width:42px;height:1px;background:var(--fuchsia);
+}
+.hero-text h1{margin:0 0 28px;color:var(--plum)}
+.hero-text h1 .ital{font-style:italic;color:var(--fuchsia);font-weight:300}
+.hero-text h1 .cyan{font-style:italic;color:var(--lagoon);font-weight:300}
+.hero-text .lede{margin:0 0 40px;max-width:46ch}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-side-label{
+  position:absolute;left:-6px;top:48%;
+  transform:rotate(-90deg);transform-origin:left top;
+  font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--quartz);display:flex;align-items:center;gap:14px;z-index:4;
+}
+.hero-side-label::before{content:"";display:inline-block;width:48px;height:1px;background:var(--quartz)}
+.hero-image{position:relative;aspect-ratio:3/4;border-radius:2px}
+.hero-image .ph{width:100%;height:100%}
+.hero-image .float-card{
+  position:absolute;left:-32px;bottom:32px;z-index:4;
+  background:var(--pearl);padding:18px 22px;border:1px solid var(--line);
+  width:240px;box-shadow:0 30px 60px -30px rgba(36,20,33,.3);
+}
+.hero-image .float-card .num{
+  font-family:var(--serif);font-style:italic;font-size:38px;line-height:1;color:var(--fuchsia);
+}
+.hero-image .float-card .lbl{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--plum);margin-top:6px;
+}
+.hero-image .pisces-mark{
+  position:absolute;top:-18px;right:-18px;z-index:4;
+  width:64px;height:64px;border-radius:50%;
+  background:var(--plum);color:var(--shell);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-style:italic;font-size:30px;
+  border:1px solid var(--shell);
+}
+.hero-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  margin-top:80px;padding-top:24px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--plum);position:relative;z-index:3;
+}
+.hero-meta span{opacity:.7}
+
+/* marquee */
+.marquee{
+  overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg, var(--pearl) 0%, #fcecf0 50%, var(--pearl) 100%);
+  padding:18px 0;
+}
+.marquee-track{
+  display:flex;gap:64px;white-space:nowrap;
+  animation:marquee 60s linear infinite;width:max-content;
+}
+.marquee-track span{
+  font-family:var(--serif);font-style:italic;font-size:24px;color:var(--plum);
+  display:inline-flex;align-items:center;gap:64px;
+}
+.marquee-track span::after{
+  content:"≈";color:var(--lagoon);font-style:normal;font-size:20px;
+}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- DESIGNER PROFILE ---------- */
+.designer{background:var(--pearl)}
+.designer-grid{
+  display:grid;grid-template-columns:1.1fr 1fr;
+  gap:clamp(40px,5vw,96px);align-items:start;
+}
+.designer-text h2{margin:0 0 32px}
+.designer-text p{font-size:17px;line-height:1.65;margin:0 0 24px;max-width:52ch}
+.collage{
+  position:relative;display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:repeat(5,80px);
+  gap:14px;
+}
+.collage .ph{width:100%;height:100%}
+.collage .c-portrait{grid-column:1 / span 4;grid-row:1 / span 5}
+.collage .c-1{grid-column:5 / span 2;grid-row:1 / span 2}
+.collage .c-2{grid-column:5 / span 2;grid-row:3 / span 2}
+.collage .c-3{grid-column:5 / span 2;grid-row:5 / span 1}
+.designer-quote{
+  margin-top:64px;padding:36px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.designer-quote .q{
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(28px,3.4vw,52px);line-height:1.15;color:var(--plum);
+  margin:0;max-width:22ch;
+}
+.designer-quote .q span{color:var(--fuchsia)}
+.signatures{
+  margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  border-top:1px solid var(--line);padding-top:32px;
+}
+.signatures .sig{display:flex;flex-direction:column;gap:6px}
+.signatures .sig .label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--quartz);
+}
+.signatures .sig .value{
+  font-family:var(--serif);font-style:italic;font-size:20px;color:var(--plum);line-height:1.2;
+}
+
+/* ---------- WUUW FEATURE ---------- */
+.wuuw{
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(247,202,216,.18), transparent 65%),
+    radial-gradient(60% 60% at 0% 100%, rgba(91,187,201,.14), transparent 60%),
+    var(--plum);
+  color:var(--shell);position:relative;overflow:hidden;
+}
+.wuuw::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 10% 30%, rgba(255,111,145,.05) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 30% 60%, rgba(142,214,232,.05) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 20%, rgba(247,202,216,.06) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 60% 85%, rgba(91,187,201,.05) 0 1px, transparent 1.5px);
+  background-size:120px 120px, 180px 180px, 200px 200px, 150px 150px;
+  pointer-events:none;
+}
+.wuuw .container{position:relative;z-index:2}
+.wuuw-head{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end;
+  margin-bottom:80px;padding-bottom:24px;border-bottom:1px solid rgba(247,202,216,.18);
+}
+.wuuw-head .eyebrow{color:var(--shell)}
+.wuuw-head .eyebrow .dot{background:var(--coral)}
+.wuuw-head h2{color:var(--pearl);margin:18px 0 0}
+.wuuw-head .lede{color:var(--shell)}
+.wuuw-meta{
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--quartz);line-height:1.6;text-align:right;
+}
+.wuuw-body{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start;
+}
+.wuuw-image{aspect-ratio:4/5;width:100%;position:relative}
+.wuuw-image .ph{width:100%;height:100%}
+.wuuw-image .ripple{
+  position:absolute;left:-32px;bottom:24px;z-index:3;
+  background:rgba(36,20,33,.85);backdrop-filter:blur(8px);
+  padding:18px 22px;border:1px solid rgba(247,202,216,.2);
+}
+.wuuw-image .ripple .num{
+  font-family:var(--serif);font-style:italic;font-size:38px;line-height:1;color:var(--coral);
+}
+.wuuw-image .ripple .lbl{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--shell);margin-top:6px;
+}
+.wuuw-side .lede{margin:0 0 32px;color:var(--shell)}
+.concept-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:rgba(247,202,216,.16);
+  border:1px solid rgba(247,202,216,.16);
+  margin-bottom:32px;
+}
+.concept{
+  background:var(--plum);padding:20px 22px;
+  display:flex;flex-direction:column;gap:8px;min-height:120px;
+  justify-content:space-between;
+}
+.concept .c-num{
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--quartz);
+}
+.concept h4{
+  font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1;margin:0;color:var(--pearl);
+}
+.concept h4 .ital{font-style:italic;color:var(--coral)}
+.concept p{margin:0;font-size:13px;color:rgba(247,202,216,.7);line-height:1.5}
+
+/* ---------- COLLECTIONS ---------- */
+.collections{
+  background:
+    linear-gradient(180deg, var(--pearl) 0%, #fef2f4 100%);
+}
+.collections-grid{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:32px;
+}
+.collection-card{position:relative;display:flex;flex-direction:column;cursor:pointer}
+.collection-card .img-wrap{position:relative;overflow:hidden;aspect-ratio:4/5}
+.collection-card .img-wrap .ph{width:100%;height:100%;transition:transform 1.2s var(--ease)}
+.collection-card:hover .img-wrap .ph{transform:scale(1.05)}
+.collection-card .img-wrap::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 40% at 50% 100%, rgba(217,54,127,.32), transparent 70%);
+  opacity:0;transition:opacity .6s var(--ease);z-index:3;pointer-events:none;
+}
+.collection-card:hover .img-wrap::after{opacity:1}
+.collection-card .meta-row{
+  display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--quartz);
+}
+.collection-card .meta-row .num{color:var(--fuchsia)}
+.collection-card h3{
+  font-family:var(--serif);font-weight:400;font-size:36px;line-height:1;
+  margin:8px 0 12px;letter-spacing:-.01em;color:var(--plum);
+}
+.collection-card h3 .ital{font-style:italic;color:var(--fuchsia)}
+.collection-card p{font-size:14.5px;line-height:1.55;color:#3a2530;margin:0 0 14px;max-width:38ch}
+.collection-card .tags{
+  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;
+}
+.collection-card .tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  padding:5px 10px;border:1px solid var(--line);color:var(--plum);
+  border-radius:999px;
+}
+.collection-card .view-story{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--plum);
+  padding-bottom:6px;border-bottom:1px solid var(--line-strong);align-self:flex-start;
+  transition:all .4s var(--ease);
+}
+.collection-card:hover .view-story{color:var(--fuchsia);border-color:var(--fuchsia);gap:14px}
+.c-1{grid-column:span 7}
+.c-2{grid-column:span 5;margin-top:80px}
+.c-3{grid-column:span 5}
+.c-4{grid-column:span 7;margin-top:-40px}
+
+/* ---------- LOOKBOOK ---------- */
+.lookbook{background:var(--pearl)}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.chip{
+  padding:10px 18px;border-radius:999px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--plum);
+  transition:all .35s var(--ease);
+}
+.chip:hover{border-color:var(--plum)}
+.chip.active{background:var(--plum);color:var(--pearl);border-color:var(--plum)}
+.lookbook-grid{
+  display:grid;grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:80px;gap:18px;
+}
+.tile{position:relative;overflow:hidden;transition:opacity .5s var(--ease)}
+.tile .ph{width:100%;height:100%;transition:transform 1.4s var(--ease)}
+.tile:hover .ph{transform:scale(1.04)}
+.tile.hidden{display:none}
+.t-a{grid-column:span 4;grid-row:span 6}
+.t-b{grid-column:span 3;grid-row:span 4}
+.t-c{grid-column:span 5;grid-row:span 4}
+.t-d{grid-column:span 3;grid-row:span 5}
+.t-e{grid-column:span 4;grid-row:span 4}
+.t-f{grid-column:span 5;grid-row:span 5}
+.t-g{grid-column:span 4;grid-row:span 5}
+.t-h{grid-column:span 4;grid-row:span 5}
+.t-i{grid-column:span 5;grid-row:span 4}
+.t-j{grid-column:span 7;grid-row:span 4}
+
+/* ---------- ATELIER ---------- */
+.atelier{
+  background:
+    radial-gradient(60% 40% at 80% 20%, rgba(247,202,216,.45), transparent 70%),
+    radial-gradient(50% 40% at 10% 90%, rgba(142,214,232,.18), transparent 70%),
+    #fef2f4;
+}
+.atelier-head{
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;
+  margin-bottom:80px;padding-bottom:24px;border-bottom:1px solid var(--line);
+}
+.atelier-head .lede{margin:0;max-width:48ch}
+.process-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.step{position:relative;padding-top:36px;border-top:1px solid var(--line-strong)}
+.step .num{
+  font-family:var(--serif);font-style:italic;font-size:48px;line-height:1;color:var(--fuchsia);
+  display:block;margin-bottom:24px;
+}
+.step h4{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1;margin:0 0 16px;color:var(--plum)}
+.step p{font-size:14px;color:#34202c;line-height:1.55;margin:0;max-width:26ch}
+.step .icon{
+  position:absolute;top:24px;right:0;width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;color:var(--quartz);
+}
+
+/* ---------- VALUES ---------- */
+.values{background:var(--plum);color:var(--shell)}
+.values .section-head{border-color:rgba(247,202,216,.18)}
+.values .section-head h2{color:var(--pearl)}
+.values .section-head .meta{color:var(--quartz)}
+.values .eyebrow{color:var(--shell)}
+.values .eyebrow .dot{background:var(--coral)}
+.values-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid rgba(247,202,216,.18);
+  border-left:1px solid rgba(247,202,216,.18);
+}
+.value-card{
+  padding:40px 36px 48px;
+  border-right:1px solid rgba(247,202,216,.18);
+  border-bottom:1px solid rgba(247,202,216,.18);
+  position:relative;min-height:280px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:24px;
+}
+.value-card .v-num{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--quartz)}
+.value-card h4{
+  font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin:0;
+  letter-spacing:-.005em;color:var(--pearl);
+}
+.value-card h4 .ital{font-style:italic;color:var(--coral)}
+.value-card p{font-size:14.5px;line-height:1.6;color:rgba(247,202,216,.75);margin:0;max-width:34ch}
+.value-card .mark{
+  position:absolute;top:36px;right:32px;
+  font-family:var(--serif);font-style:italic;font-size:24px;color:var(--lagoon);
+}
+
+/* ---------- CREATIVE PATH (timeline) ---------- */
+.path{background:var(--pearl)}
+.timeline{
+  position:relative;display:grid;grid-template-columns:1fr;gap:0;
+}
+.timeline::before{
+  content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line-strong);
+}
+.timeline-row{
+  display:grid;grid-template-columns:140px 1fr 1fr;gap:32px;
+  padding:32px 0 32px 40px;position:relative;
+  border-bottom:1px solid var(--line);align-items:start;
+}
+.timeline-row::before{
+  content:"";position:absolute;left:0;top:42px;
+  width:15px;height:15px;border-radius:50%;
+  background:var(--pearl);border:1px solid var(--fuchsia);
+  box-shadow:0 0 0 3px var(--pearl);
+}
+.timeline-row.featured::before{background:var(--fuchsia)}
+.timeline-row .when{
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--quartz);
+  padding-top:8px;
+}
+.timeline-row h4{
+  font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin:0;
+  letter-spacing:-.01em;color:var(--plum);
+}
+.timeline-row h4 .ital{font-style:italic;color:var(--fuchsia)}
+.timeline-row .place{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--plum);margin-top:10px;opacity:.7;
+}
+.timeline-row p{margin:0;font-size:14.5px;line-height:1.6;color:#34202c;max-width:42ch}
+
+/* ---------- PRESS ---------- */
+.press{background:#fef2f4}
+.press-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-top:1px solid var(--line);border-left:1px solid var(--line);
+  margin-bottom:48px;
+}
+.press-cell{
+  padding:32px 28px;min-height:200px;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:#fef2f4;
+}
+.press-cell .pub{
+  font-family:var(--serif);font-style:italic;font-size:26px;letter-spacing:-.005em;color:var(--plum);line-height:1.1;
+}
+.press-cell .desc{font-size:13.5px;color:#3a2530;line-height:1.55}
+.press-cell .when{
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--quartz);
+}
+.press-cta{display:flex;justify-content:flex-end}
+
+/* ---------- TESTIMONIAL ---------- */
+.testimonial{
+  background:
+    radial-gradient(60% 70% at 50% 40%, rgba(255,255,255,.5), transparent 70%),
+    linear-gradient(180deg, var(--shell) 0%, var(--foam) 50%, var(--plum) 100%);
+  text-align:center;position:relative;overflow:hidden;
+}
+.testimonial::before{
+  content:"\201C";
+  position:absolute;left:50%;top:48px;transform:translateX(-50%);
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(200px, 28vw, 420px);line-height:.8;color:rgba(255,255,255,.4);
+  pointer-events:none;
+}
+.testimonial .water-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(20% 16% at 30% 60%, rgba(255,255,255,.25), transparent 70%),
+    radial-gradient(18% 14% at 70% 50%, rgba(255,255,255,.18), transparent 70%);
+  animation:shimmer 8s ease-in-out infinite;
+}
+@keyframes shimmer{
+  0%,100%{opacity:.6;transform:translateY(0)}
+  50%{opacity:1;transform:translateY(-6px)}
+}
+.testimonial-inner{
+  position:relative;z-index:2;max-width:980px;margin:0 auto;padding:0 24px;
+}
+.testimonial blockquote{
+  margin:0;font-family:var(--serif);font-weight:300;font-style:italic;
+  font-size:clamp(28px, 3.4vw, 52px);line-height:1.18;color:var(--plum);letter-spacing:-.005em;
+}
+.testimonial cite{
+  display:block;margin-top:40px;font-family:var(--mono);font-style:normal;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--plum);
+}
+.testimonial cite .dash{color:var(--fuchsia);margin-right:10px}
+
+/* ---------- CONTACT ---------- */
+.contact{background:var(--pearl)}
+.contact-grid{
+  display:grid;grid-template-columns:.9fr 1.1fr;
+  gap:clamp(40px,6vw,96px);align-items:start;
+}
+.contact-left h2{margin:0 0 28px}
+.contact-left .lede{max-width:38ch;margin:0 0 48px}
+.contact-detail{
+  display:grid;grid-template-columns:140px 1fr;gap:24px;
+  padding:18px 0;border-top:1px solid var(--line);align-items:baseline;
+}
+.contact-detail:last-of-type{border-bottom:1px solid var(--line)}
+.contact-detail .lbl{
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--quartz);
+}
+.contact-detail .val{
+  font-family:var(--serif);font-style:italic;font-size:22px;color:var(--plum);line-height:1.3;
+}
+.contact-detail .val small{
+  display:block;font-family:var(--sans);font-style:normal;font-size:12px;
+  letter-spacing:.06em;color:#34202c;margin-top:4px;
+}
+.form{
+  display:grid;gap:8px;
+  background:#fef2f4;padding:clamp(28px,3.5vw,48px);border:1px solid var(--line);
+}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field{
+  display:flex;flex-direction:column;gap:8px;background:var(--pearl);
+  padding:18px 20px;border:1px solid transparent;transition:border-color .3s var(--ease);
+}
+.field:focus-within{border-color:var(--fuchsia)}
+.field label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--quartz);
+}
+.field input,.field select,.field textarea{
+  font-family:var(--serif);font-size:20px;color:var(--plum);
+  background:transparent;border:0;outline:none;padding:0;width:100%;font-weight:400;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(36,20,33,.35);font-style:italic}
+.field textarea{min-height:96px;resize:vertical;line-height:1.4}
+.field select{
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg, transparent 50%, var(--plum) 50%), linear-gradient(135deg, var(--plum) 50%, transparent 50%);
+  background-position:calc(100% - 14px) 50%, calc(100% - 8px) 50%;
+  background-size:6px 6px;background-repeat:no-repeat;padding-right:24px;cursor:pointer;
+}
+.field.error{border-color:var(--fuchsia)}
+.field .err-msg{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--fuchsia);display:none}
+.field.error .err-msg{display:block}
+.form-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:16px;flex-wrap:wrap;
+}
+.form-foot .note{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--quartz);
+  max-width:32ch;line-height:1.7;
+}
+.form .submitted{
+  display:none;padding:24px;
+  background:var(--plum);color:var(--pearl);
+  font-family:var(--serif);font-style:italic;font-size:22px;
+  border-left:2px solid var(--fuchsia);
+}
+.form.is-submitted .submitted{display:block}
+.form.is-submitted .form-body{display:none}
+
+/* ---------- FOOTER ---------- */
+footer{
+  background:var(--plum);color:var(--shell);
+  padding:96px 0 32px;position:relative;overflow:hidden;
+}
+footer::before{
+  content:"";position:absolute;inset:auto -10% -50% -10%;height:50vw;
+  background:radial-gradient(closest-side, rgba(217,54,127,.16), transparent 70%);
+  filter:blur(60px);pointer-events:none;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;
+  padding-bottom:64px;border-bottom:1px solid rgba(247,202,216,.18);
+  position:relative;
+}
+.footer-brand .logo{color:var(--pearl)}
+.footer-brand .logo .logo-sub{color:var(--shell)}
+.footer-brand p{
+  margin-top:24px;color:rgba(247,202,216,.7);max-width:38ch;
+  font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;
+}
+.footer-col h5{
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--coral);margin:0 0 20px;font-weight:400;
+}
+.footer-col a{
+  display:block;padding:6px 0;color:rgba(247,202,216,.9);font-size:14px;
+  transition:color .3s var(--ease);
+}
+.footer-col a:hover{color:var(--coral)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:32px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(247,202,216,.55);gap:24px;flex-wrap:wrap;position:relative;
+}
+.footer-bottom .made{
+  font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:.02em;
+  color:var(--shell);text-transform:none;
+}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease), transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.08s}
+.reveal-delay-2{transition-delay:.16s}
+.reveal-delay-3{transition-delay:.24s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .menu-toggle{display:flex;flex-direction:column;gap:5px;padding:10px}
+  .hero-inner{grid-template-columns:1fr;gap:48px}
+  .hero-image{aspect-ratio:4/5;max-width:560px}
+  .designer-grid{grid-template-columns:1fr;gap:80px}
+  .wuuw-head{grid-template-columns:1fr;gap:32px}
+  .wuuw-body{grid-template-columns:1fr;gap:48px}
+  .collections-grid{grid-template-columns:1fr;gap:48px}
+  .c-1,.c-2,.c-3,.c-4{grid-column:1;margin-top:0}
+  .process-steps{grid-template-columns:repeat(2,1fr);gap:32px 24px}
+  .atelier-head{grid-template-columns:1fr;gap:32px}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .press-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr;gap:64px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:48px}
+  .lookbook-grid{grid-auto-rows:60px}
+  .timeline-row{grid-template-columns:1fr;gap:12px;padding-left:32px}
+  .timeline-row::before{top:32px}
+  .signatures{grid-template-columns:repeat(2,1fr)}
+  .concept-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .h-display{font-size:68px}
+  .section-head{grid-template-columns:1fr;gap:16px}
+  .section-head .meta{text-align:left}
+  .form .row{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .press-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .lookbook-grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:48px}
+  .t-a,.t-b,.t-c,.t-d,.t-e,.t-f,.t-g,.t-h,.t-i,.t-j{grid-column:span 6;grid-row:span 5}
+  .hero-image .float-card{left:0}
+  .collage{grid-template-columns:repeat(4,1fr)}
+  .collage .c-portrait{grid-column:1 / span 4;grid-row:1 / span 4}
+  .collage .c-1{grid-column:1 / span 2;grid-row:5 / span 1}
+  .collage .c-2{grid-column:3 / span 2;grid-row:5 / span 1}
+  .collage .c-3{grid-column:1 / span 4;grid-row:6 / span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <span><span class="logo-mark">Izabel</span> Ranja</span>
+      <span class="logo-sub">IzaCriza · Bucharest</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#wuuw">WUUW</a>
+      <a href="#collections">Collections</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#press">Press</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Contact the Atelier</a>
+    <button class="menu-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <svg class="hero-ripples" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="rippleLine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#D9367F" stop-opacity="0"/>
+        <stop offset=".4" stop-color="#D9367F" stop-opacity=".5"/>
+        <stop offset=".6" stop-color="#5BBBC9" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#5BBBC9" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 620 Q400 560 800 620 T1600 620" fill="none" stroke="url(#rippleLine)" stroke-width="1"/>
+    <path d="M0 680 Q400 740 800 680 T1600 680" fill="none" stroke="url(#rippleLine)" stroke-width="1"/>
+    <path d="M0 740 Q400 700 800 740 T1600 740" fill="none" stroke="url(#rippleLine)" stroke-width="1"/>
+    <path d="M0 800 Q400 860 800 800 T1600 800" fill="none" stroke="url(#rippleLine)" stroke-width="1"/>
+  </svg>
+  <div class="container">
+    <div class="hero-side-label">Fashion · Art · Underwater Forms</div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-tag reveal">Wake Up UnderWater · MMXXV — MMXXVI</span>
+        <h1 class="h-display reveal reveal-delay-1">
+          Fashion<br>
+          Beneath<br>
+          <span class="ital">the</span> <span class="cyan">Surface</span>.
+        </h1>
+        <p class="lede reveal reveal-delay-2">
+          Experimental fashion by Izabel Ranja — where pink light, fluid textures, aquatic forms, and handcrafted details become wearable worlds.
+        </p>
+        <div class="hero-ctas reveal reveal-delay-3">
+          <a href="#collections" class="btn btn-dark">Explore the Portfolio <span class="arrow"></span></a>
+          <a href="#atelier" class="btn btn-ghost">Enter the Atelier <span class="arrow"></span></a>
+        </div>
+      </div>
+      <div class="hero-image reveal reveal-delay-2">
+        <div class="ph water" aria-label="Editorial portrait — experimental fashion silhouette in pink, coral and watery blue tones, sculptural fluid handmade">
+          <div class="ph-corner">WUUW · Look 04</div>
+          <div class="ph-frame"></div>
+          <div class="ph-label">[ Editorial · Pink + Cyan · Sculptural Drape ]</div>
+        </div>
+        <div class="pisces-mark" title="Pisces"><span style="font-family:var(--serif);font-style:italic">♓</span></div>
+        <div class="float-card">
+          <div class="num">07</div>
+          <div class="lbl">Looks in the<br>WUUW capsule</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span>Izabel Ranja · Fashion Designer</span>
+      <span>Bucharest — Europe ↘</span>
+      <span>Vol. I · Soft Power</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Wake Up UnderWater</span><span>Fluid Silhouettes</span><span>Macramé · Weaving · Drape</span><span>Pisces · Symmetry · Duality</span><span>Experimental Couture</span><span>Pink as Atmosphere</span>
+    <span>Wake Up UnderWater</span><span>Fluid Silhouettes</span><span>Macramé · Weaving · Drape</span><span>Pisces · Symmetry · Duality</span><span>Experimental Couture</span><span>Pink as Atmosphere</span>
+  </div>
+</div>
+
+<!-- ============ DESIGNER ============ -->
+<section class="designer section-pad" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Chapter I · The Designer</span>
+        <h2 class="h-1" style="margin:18px 0 0">The <em class="accent">Designer</em>.</h2>
+      </div>
+      <div class="meta">N° 01 / 13<br>Izabel Ranja · b. Bucharest</div>
+    </div>
+
+    <div class="designer-grid">
+      <div class="designer-text reveal">
+        <p>Izabel Ranja creates fashion as a visual language of movement, texture, and transformation. Trained in fashion design at the National University of Arts in Bucharest, her practice brings together experimental construction, artistic sensitivity, and a fascination with the emotional power of clothing.</p>
+        <p>Her work explores fluid silhouettes, layered materials, handcrafted surfaces, and feminine strength. Pink becomes more than a colour — it becomes atmosphere, softness, tension, fantasy, and identity.</p>
+        <div class="signatures">
+          <div class="sig">
+            <span class="label">Discipline</span>
+            <span class="value">Experimental Fashion</span>
+          </div>
+          <div class="sig">
+            <span class="label">Studio</span>
+            <span class="value">Bucharest · Europe</span>
+          </div>
+          <div class="sig">
+            <span class="label">Education</span>
+            <span class="value">UNARTE · National University of Arts</span>
+          </div>
+          <div class="sig">
+            <span class="label">Practice</span>
+            <span class="value">Handcraft &amp; Material Manipulation</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="collage">
+          <div class="ph warm c-portrait" aria-label="Portrait of designer Izabel Ranja in studio">
+            <div class="ph-corner">Portrait</div>
+            <div class="ph-frame"></div>
+            <div class="ph-label">[ Designer Portrait · Natural Light ]</div>
+          </div>
+          <div class="ph c-1" aria-label="Sketch with aquatic silhouettes">
+            <div class="ph-label">[ Sketch ]</div>
+          </div>
+          <div class="ph water c-2" aria-label="Macramé detail in pink thread">
+            <div class="ph-label">[ Macramé ]</div>
+          </div>
+          <div class="ph deep c-3" aria-label="Blue translucent organza swatch">
+            <div class="ph-label">[ Organza ]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="designer-quote reveal">
+      <p class="q">"Pink is not decoration. <span>It is a current</span> — soft, strange, alive."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WUUW FEATURE ============ -->
+<section class="wuuw section-pad" id="wuuw">
+  <div class="container">
+    <div class="wuuw-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Chapter II · Featured Project</span>
+        <h2 class="h-1">WUUW — <em class="accent">Wake Up</em> <em class="cyan" style="color:var(--water)">UnderWater</em>.</h2>
+        <p class="lede" style="margin:24px 0 0">A collection inspired by the hidden choreography of the marine world.</p>
+      </div>
+      <div class="wuuw-meta">
+        Collection · 2024 — 2025<br>
+        Romanian Design Week<br>
+        Seven Looks · Macramé · Drape
+      </div>
+    </div>
+
+    <div class="wuuw-body">
+      <div class="wuuw-image reveal">
+        <div class="ph marine" aria-label="WUUW collection — fluid silhouette in coral and cyan, layered macramé scale-like surface">
+          <div class="ph-corner">WUUW · Look 01</div>
+          <div class="ph-frame"></div>
+          <div class="ph-label">[ Marine Silhouette · Macramé Surface ]</div>
+        </div>
+        <div class="ripple">
+          <div class="num">≈</div>
+          <div class="lbl">Pisces · Symmetry<br>Duality · Drift</div>
+        </div>
+      </div>
+
+      <div class="wuuw-side reveal reveal-delay-1">
+        <p class="lede">WUUW is a fashion project shaped by aquatic life, fluid textures, layered materials, and the symbolic world of Pisces — underwater movement translated into garments through symmetry, duality, macramé, gathering, weaving, and sculptural surfaces.</p>
+
+        <div class="concept-grid">
+          <div class="concept">
+            <span class="c-num">01 · Reference</span>
+            <h4>Marine <span class="ital">World</span></h4>
+            <p>Corals, anemones, jellyfish, scales, drift.</p>
+          </div>
+          <div class="concept">
+            <span class="c-num">02 · Surface</span>
+            <h4>Fluid <span class="ital">Textures</span></h4>
+            <p>Washed organza, satin, mesh, layered tulle.</p>
+          </div>
+          <div class="concept">
+            <span class="c-num">03 · Form</span>
+            <h4>Symmetry &amp; <span class="ital">Duality</span></h4>
+            <p>Mirrored cuts, twin elements, Pisces logic.</p>
+          </div>
+          <div class="concept">
+            <span class="c-num">04 · Handwork</span>
+            <h4>Macramé <span class="ital">Scales</span></h4>
+            <p>Knotted surfaces echoing scales and shells.</p>
+          </div>
+          <div class="concept">
+            <span class="c-num">05 · Astrology</span>
+            <h4>Pisces<br>as <span class="ital">Compass</span></h4>
+            <p>Water sign as conceptual gravity for the work.</p>
+          </div>
+          <div class="concept">
+            <span class="c-num">06 · Construction</span>
+            <h4>Layered <span class="ital">Materials</span></h4>
+            <p>Translucent overlaps, weighted bases, hidden seams.</p>
+          </div>
+          <div class="concept">
+            <span class="c-num">07 · Motion</span>
+            <h4>Movement<br>through <span class="ital">Fabric</span></h4>
+            <p>Garments built to drift, gather, and reveal.</p>
+          </div>
+          <div class="concept">
+            <span class="c-num">08 · Context</span>
+            <h4>Wearable<br><span class="ital">Versatility</span></h4>
+            <p>From editorial pulls to private commissions.</p>
+          </div>
+        </div>
+
+        <a href="#" class="btn btn-rose">View Project Story <span class="arrow"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section class="collections section-pad" id="collections">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Chapter III · Selected Works</span>
+        <h2 class="h-1" style="margin:18px 0 0">Collections &amp; <em class="accent">Concepts</em>.</h2>
+      </div>
+      <div class="meta">Four chapters<br>2024 — onward</div>
+    </div>
+
+    <div class="collections-grid">
+      <article class="collection-card c-1 reveal">
+        <div class="img-wrap">
+          <div class="ph deep" aria-label="WUUW — fluid silhouettes, aquatic textures, Pisces symbolism, handcrafted macramé details">
+            <div class="ph-corner">N° 01 · Look 02</div>
+            <div class="ph-frame"></div>
+            <div class="ph-label">[ Coral Macramé · Layered Mesh ]</div>
+          </div>
+        </div>
+        <div class="meta-row"><span class="num">N° 01</span><span>2024 — 2025</span></div>
+        <h3>WUUW — Wake Up <span class="ital">UnderWater</span></h3>
+        <p>Fluid silhouettes, aquatic textures, Pisces symbolism, and handcrafted macramé details.</p>
+        <div class="tags">
+          <span class="tag">Macramé</span><span class="tag">Organza</span><span class="tag">Drape</span><span class="tag">Pisces</span>
+        </div>
+        <a href="#wuuw" class="view-story">Open Story →</a>
+      </article>
+
+      <article class="collection-card c-2 reveal reveal-delay-1">
+        <div class="img-wrap">
+          <div class="ph" aria-label="Pink Current — a visual study of pink as movement, softness, and resistance">
+            <div class="ph-corner">N° 02 · Look 03</div>
+            <div class="ph-frame"></div>
+            <div class="ph-label">[ Pink Current · Layered Textile ]</div>
+          </div>
+        </div>
+        <div class="meta-row"><span class="num">N° 02</span><span>Capsule · 2025</span></div>
+        <h3>Pink <span class="ital">Current</span></h3>
+        <p>A visual study of pink as movement, softness, and resistance — built through layered textiles and sculptural form.</p>
+        <div class="tags">
+          <span class="tag">Layering</span><span class="tag">Sculptural</span><span class="tag">Capsule</span>
+        </div>
+        <a href="#" class="view-story">Open Story →</a>
+      </article>
+
+      <article class="collection-card c-3 reveal">
+        <div class="img-wrap">
+          <div class="ph water" aria-label="Soft Anatomy — experimental garments exploring the body through structure, transparency, gathering, emotional color">
+            <div class="ph-corner">N° 03 · Look 05</div>
+            <div class="ph-frame"></div>
+            <div class="ph-label">[ Transparency · Gathering · Skin Tones ]</div>
+          </div>
+        </div>
+        <div class="meta-row"><span class="num">N° 03</span><span>Study · 2025</span></div>
+        <h3>Soft <span class="ital">Anatomy</span></h3>
+        <p>Experimental garments exploring the body through structure, transparency, gathering, and emotional colour.</p>
+        <div class="tags">
+          <span class="tag">Transparency</span><span class="tag">Gathering</span><span class="tag">Body</span>
+        </div>
+        <a href="#" class="view-story">Open Story →</a>
+      </article>
+
+      <article class="collection-card c-4 reveal reveal-delay-1">
+        <div class="img-wrap">
+          <div class="ph warm" aria-label="Surface Tension — textile-led silhouettes inspired by water, skin, reflection">
+            <div class="ph-corner">N° 04 · Look 07</div>
+            <div class="ph-frame"></div>
+            <div class="ph-label">[ Reflection · Stretched Mesh · Skin ]</div>
+          </div>
+        </div>
+        <div class="meta-row"><span class="num">N° 04</span><span>In Progress · 2026</span></div>
+        <h3>Surface <span class="ital">Tension</span></h3>
+        <p>Textile-led silhouettes inspired by water, skin, reflection, and the fragile boundary between garment and sculpture.</p>
+        <div class="tags">
+          <span class="tag">Textile-led</span><span class="tag">Reflection</span><span class="tag">In Progress</span>
+        </div>
+        <a href="#" class="view-story">Open Story →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOOKBOOK ============ -->
+<section class="lookbook section-pad" id="lookbook">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Chapter IV · The Archive</span>
+        <h2 class="h-1" style="margin:18px 0 0">Look<em class="accent">book</em>.</h2>
+      </div>
+      <div class="meta">Visual archive<br>2023 — onward</div>
+    </div>
+
+    <div class="filter-row reveal" role="tablist" aria-label="Lookbook categories">
+      <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="chip" data-filter="wuuw" role="tab">WUUW</button>
+      <button class="chip" data-filter="textile" role="tab">Textile Details</button>
+      <button class="chip" data-filter="sketches" role="tab">Sketches</button>
+      <button class="chip" data-filter="fittings" role="tab">Fittings</button>
+      <button class="chip" data-filter="editorial" role="tab">Editorial</button>
+      <button class="chip" data-filter="runway" role="tab">Runway</button>
+    </div>
+
+    <div class="lookbook-grid reveal">
+      <div class="tile t-a" data-cat="wuuw editorial">
+        <div class="ph" aria-label="Experimental pink garment with sculptural shoulder detail">
+          <div class="ph-corner">01</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Sculptural Shoulder · Pink ]</div>
+        </div>
+      </div>
+      <div class="tile t-b" data-cat="textile wuuw">
+        <div class="ph water" aria-label="Close-up of macramé texture resembling fish scales">
+          <div class="ph-corner">02</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Macramé · Fish Scale ]</div>
+        </div>
+      </div>
+      <div class="tile t-c" data-cat="runway editorial wuuw">
+        <div class="ph marine" aria-label="Model wearing fluid pink and blue layered textile piece">
+          <div class="ph-corner">03</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Layered · Coral + Cyan ]</div>
+        </div>
+      </div>
+      <div class="tile t-d" data-cat="textile">
+        <div class="ph deep" aria-label="Transparent organza moving like water">
+          <div class="ph-corner">04</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Organza · Drift ]</div>
+        </div>
+      </div>
+      <div class="tile t-e" data-cat="textile">
+        <div class="ph warm" aria-label="Pink fabric gathered and manipulated by hand">
+          <div class="ph-corner">05</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Gathered · Handwork ]</div>
+        </div>
+      </div>
+      <div class="tile t-f" data-cat="sketches">
+        <div class="ph" aria-label="Designer sketch with aquatic silhouettes">
+          <div class="ph-corner">06</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Sketch · Aquatic Silhouette ]</div>
+        </div>
+      </div>
+      <div class="tile t-g" data-cat="fittings">
+        <div class="ph warm" aria-label="Fitting moment in the atelier">
+          <div class="ph-corner">07</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Fitting · Atelier ]</div>
+        </div>
+      </div>
+      <div class="tile t-h" data-cat="runway wuuw">
+        <div class="ph deep" aria-label="Runway presentation image with underwater lighting">
+          <div class="ph-corner">08</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Runway · Underwater Light ]</div>
+        </div>
+      </div>
+      <div class="tile t-i" data-cat="textile wuuw">
+        <div class="ph water" aria-label="Detail of stitching, knots, and textile surface">
+          <div class="ph-corner">09</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Knots · Surface Detail ]</div>
+        </div>
+      </div>
+      <div class="tile t-j" data-cat="editorial wuuw">
+        <div class="ph" aria-label="Portrait with soft pink underwater lighting">
+          <div class="ph-corner">10</div><div class="ph-frame"></div>
+          <div class="ph-label">[ Portrait · Pink Underwater Light ]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATELIER ============ -->
+<section class="atelier section-pad" id="atelier">
+  <div class="container">
+    <div class="atelier-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Chapter V · The Hand</span>
+        <h2 class="h-1" style="margin:18px 0 0">Inside the <em class="accent">Atelier</em>.</h2>
+      </div>
+      <p class="lede">Each piece begins as a sensation — a current, a shape, a texture, a colour memory. From sketch to textile manipulation, Izabel's process moves between intuition and construction.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="step reveal">
+        <span class="num">I.</span>
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M4 20 Q12 10 20 20 T36 20"/><path d="M4 28 Q12 18 20 28 T36 28"/><circle cx="32" cy="10" r="2.5"/></svg>
+        <h4>Research &amp; Mood</h4>
+        <p>Marine references, astrology, colour, texture, and emotional atmosphere.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <span class="num">II.</span>
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M8 32 L26 14 L32 20 L14 38 Z" transform="translate(0 -4)"/><path d="M16 22 L24 30"/></svg>
+        <h4>Sketch &amp; Form</h4>
+        <p>Silhouettes are drawn as movements before they become garments.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <span class="num">III.</span>
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M6 10 L34 10 M6 16 L34 16 M6 22 L34 22 M6 28 L34 28"/><path d="M12 6 L12 34 M22 6 L22 34 M32 6 L32 34" stroke-dasharray="2 3"/></svg>
+        <h4>Textile Experimentation</h4>
+        <p>Layering, macramé, gathering, weaving, and material manipulation shape the surface.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <span class="num">IV.</span>
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M20 4 L20 36 M12 10 Q20 16 28 10 M10 20 Q20 26 30 20 M8 30 Q20 36 32 30"/></svg>
+        <h4>Draping &amp; Construction</h4>
+        <p>Fabric is tested on the body to find balance, tension, and fluidity.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <span class="num">V.</span>
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M14 20 Q20 14 26 20 Q20 26 14 20 Z"/><circle cx="20" cy="20" r="1.4" fill="currentColor"/></svg>
+        <h4>Final Presentation</h4>
+        <p>The garment becomes a visual world — wearable, expressive, and alive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES ============ -->
+<section class="values section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Chapter VI · Design Language</span>
+        <h2 class="h-1" style="margin:18px 0 0;color:var(--pearl)">A Study in <em class="cyan" style="color:var(--water)">Soft Power</em>.</h2>
+      </div>
+      <div class="meta">Six principles<br>One practice</div>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <span class="v-num">01 · Movement</span>
+        <h4>Flu<span class="ital">idity</span></h4>
+        <p>Garments move like water — adapting to body, context, and emotion.</p>
+        <div class="mark">≈</div>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <span class="v-num">02 · Hand</span>
+        <h4>Craft</h4>
+        <p>Handmade textures, material layering, and surface details bring individuality to each piece.</p>
+        <div class="mark">≈</div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <span class="v-num">03 · Softness</span>
+        <h4>Feminine<br><span class="ital">Experimentation</span></h4>
+        <p>Softness is treated as a design force, not an ornament.</p>
+        <div class="mark">≈</div>
+      </div>
+      <div class="value-card reveal">
+        <span class="v-num">04 · Voice</span>
+        <h4>Artistic <span class="ital">Identity</span></h4>
+        <p>Fashion becomes a space for storytelling, performance, and self-expression.</p>
+        <div class="mark">≈</div>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <span class="v-num">05 · Context</span>
+        <h4>Versa<span class="ital">tility</span></h4>
+        <p>Pieces are imagined for different contexts, events, and visual narratives.</p>
+        <div class="mark">≈</div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <span class="v-num">06 · Atmosphere</span>
+        <h4>Colour as<br><span class="ital">Atmosphere</span></h4>
+        <p>Pink, blue, coral, and plum build an emotional landscape around the body.</p>
+        <div class="mark">≈</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREATIVE PATH ============ -->
+<section class="path section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Chapter VII · Education</span>
+        <h2 class="h-1" style="margin:18px 0 0">Creative <em class="accent">Path</em>.</h2>
+      </div>
+      <div class="meta">Formation &amp; presentations<br>Bucharest · Spain · Europe</div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-row featured reveal">
+        <span class="when">Ongoing</span>
+        <div>
+          <h4>National University of Arts, Bucharest <span class="ital">— Fashion Design</span></h4>
+          <span class="place">UNARTE · Faculty of Decorative Arts &amp; Design</span>
+        </div>
+        <p>Core formation in fashion design, textile, and artistic practice. The studio grounding for Izabel's experimental approach to garment construction.</p>
+      </div>
+
+      <div class="timeline-row reveal reveal-delay-1">
+        <span class="when">Studio Practice</span>
+        <div>
+          <h4>UNARTE — <span class="ital">Artistic Formation</span></h4>
+          <span class="place">Bucharest · Studio &amp; Workshop</span>
+        </div>
+        <p>Continued artistic formation across fashion, textile experimentation, and conceptual design — a context that shaped the studio's hand-led methodology.</p>
+      </div>
+
+      <div class="timeline-row featured reveal">
+        <span class="when">2024</span>
+        <div>
+          <h4>Romanian Design Week <span class="ital">— WUUW</span></h4>
+          <span class="place">Wake Up UnderWater · Bucharest</span>
+        </div>
+        <p>Presentation of the WUUW collection — an aquatic-inspired fashion project built around macramé, layered materials, and Pisces symbolism.</p>
+      </div>
+
+      <div class="timeline-row reveal reveal-delay-1">
+        <span class="when">Erasmus · Spain</span>
+        <div>
+          <h4>Erasmus Exchange <span class="ital">— Santander</span></h4>
+          <span class="place">Northern Spain · Cultural &amp; Studio Exchange</span>
+        </div>
+        <p>European studio exchange — extending the practice across cultures, materials, and design contexts beyond Bucharest.</p>
+      </div>
+
+      <div class="timeline-row reveal reveal-delay-2">
+        <span class="when">Spain</span>
+        <div>
+          <h4>EASD Valencia <span class="ital">— Miscelánea Catwalk</span></h4>
+          <span class="place">Escola d'Art i Superior de Disseny · Valencia</span>
+        </div>
+        <p>Creative context within the Miscelánea catwalk programme — a young-designer platform connecting emerging European fashion practices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESS ============ -->
+<section class="press section-pad" id="press">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Chapter VIII · Features</span>
+        <h2 class="h-1" style="margin:18px 0 0">Features &amp; <em class="accent">Presentations</em>.</h2>
+      </div>
+      <div class="meta">Selected references<br>2024 — onward</div>
+    </div>
+
+    <div class="press-grid">
+      <div class="press-cell reveal">
+        <span class="pub">— Romanian Design Week</span>
+        <p class="desc">Public presentation of <em>WUUW — Wake Up UnderWater</em>, a collection built around macramé, aquatic textures, and Pisces symbolism.</p>
+        <span class="when">2024 · Bucharest</span>
+      </div>
+      <div class="press-cell reveal reveal-delay-1">
+        <span class="pub">— UNARTE</span>
+        <p class="desc">Creative formation within the fashion design programme — context for studio practice, textile experimentation, and artistic identity.</p>
+        <span class="when">Ongoing · Bucharest</span>
+      </div>
+      <div class="press-cell reveal reveal-delay-2">
+        <span class="pub">— EASD Valencia</span>
+        <p class="desc">Creative context within the <em>Miscelánea Catwalk</em> programme — a platform for emerging European fashion practices.</p>
+        <span class="when">Spain · Reference</span>
+      </div>
+      <div class="press-cell reveal reveal-delay-3">
+        <span class="pub">— Emerging Designer Portfolio</span>
+        <p class="desc">Selected portfolio works available for stylists, editorial pulls, exhibition curators, and creative collaborators on request.</p>
+        <span class="when">By Inquiry</span>
+      </div>
+    </div>
+
+    <div class="press-cta reveal">
+      <a href="#contact" class="btn btn-dark">Request Portfolio / Press Kit <span class="arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section class="testimonial section-pad">
+  <div class="water-glow" aria-hidden="true"></div>
+  <div class="testimonial-inner reveal">
+    <blockquote>
+      Her work feels like a garment caught between water and memory — soft, strange, sculptural, and alive.
+    </blockquote>
+    <cite><span class="dash">—</span> Editorial note · Emerging Designer Review</cite>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact section-pad" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Chapter IX · The Invitation</span>
+        <h2 class="h-1" style="margin:18px 0 0">Contact the <em class="accent">Atelier</em>.</h2>
+      </div>
+      <div class="meta">By appointment<br>or project request</div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <p class="lede">For styling requests, editorial pulls, collaborations, presentations, custom projects, or press inquiries — write to Izabel Ranja.</p>
+
+        <div class="contact-detail">
+          <span class="lbl">Instagram</span>
+          <span class="val">@izabel_ranja<small>Studio &amp; work-in-progress</small></span>
+        </div>
+        <div class="contact-detail">
+          <span class="lbl">Label</span>
+          <span class="val">@izacriza<small>Project &amp; capsule signature</small></span>
+        </div>
+        <div class="contact-detail">
+          <span class="lbl">Location</span>
+          <span class="val">Bucharest · Europe<small>Available for creative collaborations</small></span>
+        </div>
+        <div class="contact-detail">
+          <span class="lbl">Availability</span>
+          <span class="val">By appointment<small>Or by project request</small></span>
+        </div>
+      </div>
+
+      <form class="form reveal reveal-delay-1" id="inquiry-form" novalidate>
+        <div class="form-body" style="display:grid;gap:8px">
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Your Name</label>
+              <input id="f-name" name="name" type="text" placeholder="First and last name" required />
+              <span class="err-msg">Please enter your name</span>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" placeholder="name@studio.com" required />
+              <span class="err-msg">A valid email is required</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-type">Inquiry Type</label>
+            <select id="f-type" name="type" required>
+              <option value="">Select the nature of your enquiry</option>
+              <option>Styling / Editorial</option>
+              <option>Collaboration</option>
+              <option>Press</option>
+              <option>Custom Piece</option>
+              <option>Portfolio Request</option>
+              <option>Other</option>
+            </select>
+            <span class="err-msg">Please choose an inquiry type</span>
+          </div>
+          <div class="field">
+            <label for="f-message">Your Message</label>
+            <textarea id="f-message" name="message" placeholder="Tell us about the project, publication, or moment you have in mind…" required></textarea>
+            <span class="err-msg">A short message helps Izabel reply thoughtfully</span>
+          </div>
+          <div class="form-foot">
+            <span class="note">By appointment or project request · Replies sent personally.</span>
+            <button type="submit" class="btn btn-rose">Send Inquiry <span class="arrow"></span></button>
+          </div>
+        </div>
+        <div class="submitted">
+          Thank you. Your message has been delivered to the atelier — Izabel will reply personally.
+          <span style="font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--shell);display:block;margin-top:14px">— Izabel Ranja · IzaCriza</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo">
+          <span><span class="logo-mark">Izabel</span> Ranja</span>
+          <span class="logo-sub">IzaCriza · Bucharest</span>
+        </a>
+        <p>Fashion beneath the surface — experimental garments shaped by pink atmosphere, aquatic movement, and the slow art of handwork.</p>
+      </div>
+      <div class="footer-col">
+        <h5>The Practice</h5>
+        <a href="#about">About</a>
+        <a href="#wuuw">WUUW</a>
+        <a href="#collections">Collections</a>
+        <a href="#atelier">Atelier</a>
+        <a href="#lookbook">Lookbook</a>
+      </div>
+      <div class="footer-col">
+        <h5>Engage</h5>
+        <a href="#contact">Styling &amp; Editorial</a>
+        <a href="#contact">Collaboration</a>
+        <a href="#press">Press &amp; Features</a>
+        <a href="#contact">Custom Projects</a>
+      </div>
+      <div class="footer-col">
+        <h5>Elsewhere</h5>
+        <a href="#">Instagram · @izabel_ranja</a>
+        <a href="#">Label · @izacriza</a>
+        <a href="#">Portfolio (PDF)</a>
+        <a href="#">Press Kit</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© MMXXVI · Izabel Ranja · All rights reserved</span>
+      <span class="made">Portfolio presentation website — Bucharest.</span>
+      <span>Privacy · Imprint</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---------- nav scroll state ----------
+const nav = document.getElementById('nav');
+const onScroll = () => {
+  if(window.scrollY > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+};
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// ---------- reveal-on-scroll ----------
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ---------- lookbook filter ----------
+const chips = document.querySelectorAll('.chip');
+const tiles = document.querySelectorAll('.tile');
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+    chip.classList.add('active'); chip.setAttribute('aria-selected','true');
+    const f = chip.dataset.filter;
+    tiles.forEach(t => {
+      const cats = (t.dataset.cat || '').split(' ');
+      if(f === 'all' || cats.includes(f)) t.classList.remove('hidden');
+      else t.classList.add('hidden');
+    });
+  });
+});
+
+// ---------- form validation ----------
+const form = document.getElementById('inquiry-form');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let valid = true;
+  const fields = form.querySelectorAll('input, select, textarea');
+  fields.forEach(input => {
+    const field = input.closest('.field');
+    if(!field) return;
+    field.classList.remove('error');
+    if(input.hasAttribute('required')){
+      const v = input.value.trim();
+      if(!v){ field.classList.add('error'); valid = false; return; }
+      if(input.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){
+        field.classList.add('error'); valid = false;
+      }
+    }
+  });
+  if(valid){ form.classList.add('is-submitted'); }
+});
+
+// ---------- mobile menu ----------
+const toggle = document.querySelector('.menu-toggle');
+const links = document.querySelector('.nav-links');
+toggle && toggle.addEventListener('click', () => {
+  if(links.style.display === 'flex'){
+    links.style.display = '';
+  } else {
+    Object.assign(links.style, {
+      display:'flex', position:'absolute', top:'64px', right:'4vw',
+      flexDirection:'column', gap:'18px',
+      background:'var(--pearl)', padding:'20px 28px', border:'1px solid var(--line)'
+    });
+  }
+});
+</script>
+</body>
+</html>
